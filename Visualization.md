@@ -1,6 +1,9 @@
 On the [visualization branch](https://github.com/ewxrjk/rsbackup/tree/visualization) I have been working on a new rsbackup feature to provide graphical representation of backup history.
 
-If you want to try it out, please note that it is branched from (roughly) 3.0 which hasn't been released yet.  So you would be upgrading to an unreleased version (although 3.0 will hopefully be released quite soon).
+If you want to try it out, check out the branch and build it in the normal way, then try out the new `rsbackup-graph` command.  You will need, at least:
+> apt-get install libpangomm-1.4-dev libcairomm-1.0-dev
+
+Please note that it is branched from (roughly) 3.0 which hasn't been released yet.  So you would be upgrading to an unreleased version (although 3.0 will hopefully be released quite soon).
 
 I welcome feedback, either here or on [sgo-software-discuss](http://www.chiark.greenend.org.uk/mailman/listinfo/sgo-software-discuss).
 
