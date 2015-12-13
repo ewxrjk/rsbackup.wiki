@@ -5,7 +5,7 @@ If you want to try it out, check out the branch and build it in the normal way, 
 
 At the moment the only user documentation is the `--help` output.
 
-Please note that it is branched from (roughly) 3.0 which hasn't been released yet.  So you would be upgrading to an unreleased version (although 3.0 will hopefully be released quite soon).
+Please note that it is branched from (roughly) 3.0 which hasn't been released yet.  So if you install this then you would be upgrading to an unreleased version (although 3.0 will hopefully be released quite soon).
 
 I welcome feedback, using [sgo-software-discuss](http://www.chiark.greenend.org.uk/mailman/listinfo/sgo-software-discuss).
 
