@@ -1,0 +1,26 @@
+On the [visualization branch](https://github.com/ewxrjk/rsbackup/tree/visualization) I have been working on a new rsbackup feature to provide graphical representation of backup history.
+
+If you want to try it out, please note that it is branched from (roughly) 3.0 which hasn't been released yet.  So you would be upgrading to an unreleased version (although 3.0 will hopefully be released quite soon).
+
+I welcome feedback, either here or on [sgo-software-discuss](http://www.chiark.greenend.org.uk/mailman/listinfo/sgo-software-discuss).
+
+## Missing Functionality
+
+There's a lot of functionality yet to do:
+* User configuration of colors
+* User configuration of padding and dimensions
+* User configuration of font
+* User configuration of layout (e.g. hosts on the left, volumes on the right)
+* Integrate the output into the HTML report, as an option
+
+## Technical Work
+
+There's some technical work that might need to be done to.
+* Maybe refactor `Command` class to support more than one executable
+* Built librsbackup as a shared library, so the the code isn't all duplicated.
+** This would be a 'private' shared library between `rsbackup` and `rsbackup-graph` - not something with a published API (at least without strong demand).
+* Split into two `.deb` files.  `rsbackup.deb` would be much as it is now, `rsbackup-visualize.deb` would contain the visualization tool(s).  The reason for the split is to avoid a backup program depending on a huge rendering stack for vector graphics and fonts.
+
+## Example Output
+
+![prototype output](http://www.greenend.org.uk/rjk/junk/rsbackup.png)
