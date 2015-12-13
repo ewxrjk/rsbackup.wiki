@@ -12,6 +12,7 @@ I welcome feedback, using [sgo-software-discuss](http://www.chiark.greenend.org.
 ## Missing Functionality
 
 There's a lot of functionality yet to do:
+* Automatic selection of colors (underway)
 * User configuration of colors
 * User configuration of padding and dimensions
 * User configuration of font
@@ -20,7 +21,7 @@ There's a lot of functionality yet to do:
 
 ## Technical Work
 
-There's some technical work that might need to be done to.
+There's some technical work that might need to be done to. These may be considered, to some extent, open questions:
 * Maybe refactor `Command` class to support more than one executable.
 * Built librsbackup as a shared library, so the the code isn't all duplicated.
   * This would be a 'private' shared library between `rsbackup` and `rsbackup-graph` - not something with a published API (at least without strong demand).
