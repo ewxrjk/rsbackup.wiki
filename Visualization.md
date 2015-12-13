@@ -19,10 +19,11 @@ There's a lot of functionality yet to do:
 ## Technical Work
 
 There's some technical work that might need to be done to.
-* Maybe refactor `Command` class to support more than one executable
+* Maybe refactor `Command` class to support more than one executable.
 * Built librsbackup as a shared library, so the the code isn't all duplicated.
-** This would be a 'private' shared library between `rsbackup` and `rsbackup-graph` - not something with a published API (at least without strong demand).
-* Split into two `.deb` files.  `rsbackup.deb` would be much as it is now, `rsbackup-visualize.deb` would contain the visualization tool(s).  The reason for the split is to avoid a backup program depending on a huge rendering stack for vector graphics and fonts.
+  * This would be a 'private' shared library between `rsbackup` and `rsbackup-graph` - not something with a published API (at least without strong demand).
+* Split into two `.deb` files.  `rsbackup.deb` would be much as it is now, `rsbackup-visualize.deb` would contain the visualization tool(s).
+  * The reason for the split would be to avoid a backup program depending on a huge rendering stack for vector graphics and fonts.
 
 ## Example Output
 
