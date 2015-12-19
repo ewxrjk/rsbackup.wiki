@@ -2,7 +2,7 @@ Although I run rsbackup on a Linux server I do try to keep it working on OSX.  Y
 
 ## rsbackup with Fink
 
-### 3.0
+### rsbackup 3.0
 
 To build with [http://www.finkproject.org/](Fink):
 
@@ -11,7 +11,7 @@ To build with [http://www.finkproject.org/](Fink):
 
 I expect the Pythony version will also do.
 
-### 4.0 (forthcoming) (untested)
+### rsbackup  4.0 (forthcoming) (untested)
 
     fink install cairomm1 pangomm1.4.1 boost1.58-nopython
     ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
