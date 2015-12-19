@@ -6,15 +6,15 @@ Although I run rsbackup on a Linux server I do try to keep it working on OSX.  Y
 
 To build with [http://www.finkproject.org/](Fink):
 
-> fink install boost1.58-nopython
-> ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
+    fink install boost1.58-nopython
+    ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
 
 I expect the Pythony version will also do.
 
 ### 4.0 (forthcoming) (untested)
 
-> fink install cairomm1 pangomm1.4.1 boost1.58-nopython
-> ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
+    fink install cairomm1 pangomm1.4.1 boost1.58-nopython
+    ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
 
 I expect the Pythony version will also do.
 
