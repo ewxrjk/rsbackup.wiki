@@ -9,14 +9,14 @@ To build with [http://www.finkproject.org/](Fink):
     fink install boost1.58-nopython
     ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
 
-I expect the Pythony version will also do.
+I expect the Pythony version of Boost will also do.
 
 ### rsbackup  4.0 (forthcoming) (untested)
 
-    fink install cairomm1 pangomm1.4.1 boost1.58-nopython
+    fink install cairomm1 pangomm1.4.1 glibmm2.4-dev glib2-dev pango1-xft2-ft219-dev boost1.58-nopython
     ./configure CPPFLAGS=-I/sw/opt/boost-1_58/include LDFLAGS=-L/sw/opt/boost-1_58/lib/
 
-I expect the Pythony version will also do.
+I expect the Pythony version of Boost will also do.
 
 ## rsbackup with MacPorts
 
