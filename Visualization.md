@@ -1,4 +1,4 @@
-On the [visualization branch](https://github.com/ewxrjk/rsbackup/tree/visualization) (and very soon on master) I have been working on a new rsbackup feature to provide graphical representation of backup history.
+I have been working on a new rsbackup feature to provide graphical representation of backup history.
 
 If you want to try it out, check out the branch and build it in the normal way, then try out the new `rsbackup-graph` command.  You will need, at least:
 > apt-get install libpangomm-1.4-dev libcairomm-1.0-dev
