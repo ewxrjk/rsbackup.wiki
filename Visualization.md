@@ -10,9 +10,9 @@ I welcome feedback, using [sgo-software-discuss](http://www.chiark.greenend.org.
 ## Missing Functionality
 
 There's a lot of functionality yet to do:
-* Automatic selection of colors (underway)
-* User configuration of colors
-* User configuration of padding and dimensions
+* <s>Automatic selection of colors (underway)</s>
+* <s>User configuration of colors</s>
+* <s>User configuration of padding and dimensions</s>
 * User configuration of font
 * User configuration of layout (e.g. hosts on the left, volumes on the right)
 * Integrate the output into the HTML report, as an option
