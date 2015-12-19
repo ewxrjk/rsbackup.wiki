@@ -13,3 +13,7 @@ rsbackup is primarily developed on Linux.  The following pages discuss building 
 ## Future Directions
 
 * [[Visualization]]
+
+## PGP
+
+rsbackup tags and releases are signed with 9006 B0ED 710D B81B 76D3  68D9 D338 8BA1 8A74 1BEF.
