@@ -15,7 +15,7 @@ There's a lot of functionality yet to do:
 * <s>User configuration of padding and dimensions</s>
 * <s>User configuration of font</s>
 * User configuration of layout (e.g. hosts on the left, volumes on the right)
-* Integrate the output into the HTML report, as an option
+* Integrate the output into the HTML report, as an option (works, but a bit rough and nonoptional)
 
 ## Technical Work
 
