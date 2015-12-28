@@ -13,7 +13,7 @@ There's a lot of functionality yet to do:
 * <s>Automatic selection of colors (underway)</s>
 * <s>User configuration of colors</s>
 * <s>User configuration of padding and dimensions</s>
-* User configuration of font
+* <s>User configuration of font</s>
 * User configuration of layout (e.g. hosts on the left, volumes on the right)
 * Integrate the output into the HTML report, as an option
 
