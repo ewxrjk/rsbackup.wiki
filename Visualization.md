@@ -15,14 +15,15 @@ There's a lot of functionality yet to do:
 * <s>User configuration of padding and dimensions</s>
 * <s>User configuration of font</s>
 * <s>User configuration of layout (e.g. hosts on the left, volumes on the right)</s>
-* Integrate the output into the HTML report, as an option (works, but a bit rough <s>and nonoptional</s>)
+* <s>Integrate the output into the HTML report, as an option</s>
 
 ## Technical Work
 
 There's some technical work that might need to be done to. These may be considered, to some extent, open questions:
 * Maybe refactor `Command` class to support more than one executable.
-* Built librsbackup as a shared library, so the the code isn't all duplicated.
+* Build librsbackup as a shared library, so the the code isn't all duplicated.
   * This would be a 'private' shared library between `rsbackup` and `rsbackup-graph` - not something with a published API (at least without strong demand).
+  * Done experimentally, but not on master. I'm still undecided about whether to do this or not.
 * <s>Split into two `.deb` files.  `rsbackup.deb` is be much as it is in 3.0, `rsbackup-graph.deb` contains the visualization tool(s).</s>
   * The reason for the split is to avoid a backup program depending on a huge rendering stack for vector graphics and fonts.
 
