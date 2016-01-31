@@ -13,6 +13,7 @@ rsbackup is primarily developed on Linux.  The following pages discuss building 
 ## Future Directions
 
 * [[Visualization]]
+* [[Concurrency]]
 
 ## PGP
 
