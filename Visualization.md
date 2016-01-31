@@ -9,7 +9,9 @@ I welcome feedback, using [sgo-software-discuss](http://www.chiark.greenend.org.
 
 ## Missing Functionality
 
-There's a lot of functionality yet to do:
+This is now basically done!
+
+<s>There's a lot of functionality yet to do</s>:
 * <s>Automatic selection of colors (underway)</s>
 * <s>User configuration of colors</s>
 * <s>User configuration of padding and dimensions</s>
