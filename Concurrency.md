@@ -49,6 +49,8 @@ Actions not listed above:
 * identify-HOST-VOLUME-DEVICE: ...to this device
 * find-prunable-HOST-VOLUME: determine which backups are prunable
 
+Relationships between actions:
+
 * live-HOST < mounted-HOST-VOLUME
 * mounted-HOST-VOLUME < flag-HOST-VOLUME
 * flag-HOST-VOLUME < identify-HOST-VOLUME
@@ -59,14 +61,17 @@ Actions not listed above:
 * pre-backup-hook-HOST-VOLUME-DEVICE < backup-HOST-VOLUME-DEVICE
 * backup-HOST-VOLUME-DEVICE < post-backup-hook-HOST-VOLUME-DEVICE
 * post-backup-hook-HOST-VOLUME-DEVICE < record-backup-HOST-VOLUME-DEVICE
-* record-backup-HOST-VOLUME-DEVICE < find-prunable-HOST-VOLUME
+* record-backup-HOST-VOLUME-DEVICE < find-prunable-HOST-VOLUME-DEVICE
 * backup-HOST-VOLUME-DEVICE < post-access-hook
 * check-stores < remove-prunable-HOST-VOLUME-DEVICE
-* remove-prunable-HOST-VOLUME-DEVICE < log-prunable
+* find-prunable-HOST-VOLUME-DEVICE < remove-prunable-HOST-VOLUME-DEVICE-DATE
+* remove-prunable-HOST-VOLUME-DEVICE-DATE < log-prunable
 * log-prunable < expire-prune-logs
 * remove-prunable < post-access-hook
 
 If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible parameter values.
+
+Maybe log-prunable can be split up a bit.
 
 If the identify-* actions cause later actions to spring into existence then makes the successors of those actions tricky to evaluate.  A way around this may be to have them "always" exist, implicitly, with the identify-* actions causing them to complete immediately; or alternatively for the output of the identify-* actions being a parameter controlling whether the successor actions do anything or complete immediately.
 
