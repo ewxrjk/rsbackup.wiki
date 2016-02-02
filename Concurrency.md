@@ -30,7 +30,7 @@ Finally:
 
 16. Once globally, run `post-access-hook`.
 
-The step 8/10 behaviour is a bit odd.  A backup can success but end up recorded as 'underway' only because `post-backup-hook fails`, or not be recorded at all despite the possibility of an 'underway' state.  This seems like a bug, leading to incomplete backups not reliably being pruned.
+The step 8/10 behaviour is a bit odd.  A backup can succeed but end up recorded as 'underway' only because `post-backup-hook fails`, or not be recorded at all despite the possibility of an 'underway' state.  This seems like a bug, leading to incomplete backups not reliably being pruned.
 
 Work to do:
 * Expand retiry/pruning details
