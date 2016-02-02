@@ -69,7 +69,7 @@ Relationships between actions:
 * log-prunable < expire-prune-logs
 * remove-prunable < post-access-hook
 
-If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible parameter values.
+If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible values of the missing parameter(s).
 
 Maybe log-prunable can be split up a bit.
 
