@@ -35,6 +35,7 @@ The step 8/10 behaviour is a bit odd.  A backup can succeed but end up recorded 
 Work to do:
 * <s>Expand retiry/pruning details</s>
 * Define the ordering requirements between the individual actions.
+* Define the resources required by individual actions. NB may want to globally quiesce system for certain things e.g. pre-/post-backup-hook-* to reduce risk of LVM races.
 * Expand `ActionList` to support the ordering requirements.
 * ...
 * Profit!
@@ -67,7 +68,7 @@ Relationships between actions:
 * find-prunable-HOST-VOLUME-DEVICE < remove-prunable-HOST-VOLUME-DEVICE-DATE
 * remove-prunable-HOST-VOLUME-DEVICE-DATE < log-prunable
 * log-prunable < expire-prune-logs
-* remove-prunable < post-access-hook
+* remove-prunable-HOST-VOLUME-DEVICE-DATE < post-access-hook
 
 If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible values of the missing parameter(s).
 
