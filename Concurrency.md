@@ -7,8 +7,8 @@ The current order of things happening is found in https://github.com/ewxrjk/rsba
 Backups first:
 
 1. live-HOST: Once per host, do a liveness check for the host.
-2. mounted-VOLUME: Once per volume, test whether the volume is mounted.
-3. flag-VOLUME: Once per volume, test whether the volume's flag file is present.
+2. mounted-HOST-VOLUME: Once per volume, test whether the volume is mounted.
+3. flag-HOST-VOLUME: Once per volume, test whether the volume's flag file is present.
 3. Identify devices.  This involves two steps...
 4. pre-access-hook: Once globally, run `pre-access-hook`.
 5. check-stores: Once globally, check all store paths for valid devices.
@@ -22,7 +22,7 @@ Pruning:
 
 11. find-prunable: Identify prunable backups and update database.
 12. Identify devices.  See 3-5 above.
-13. remove-prunable: Remove prunable backups.
+13. remove-prunable-HOST-VOLUME-DEVICE: Remove prunable backups.
 14. log-prunable: Update database
 15. expire-prune-logs: Expire pruning logs
 
@@ -38,6 +38,37 @@ Work to do:
 * Expand `ActionList` to support the ordering requirements.
 * ...
 * Profit!
+
+# Action relationships
+
+* A < B means A must complete before B can start
+* Sometimes A failing means B can't run.  This hasn't been analyzed yet.
+
+Actions not listed above:
+* identify-HOST-VOLUME: figure out whether to backup this volume
+* identify-HOST-VOLUME-DEVICE: ...to this device
+* find-prunable-HOST-VOLUME: determine which backups are prunable
+
+* live-HOST < mounted-HOST-VOLUME
+* mounted-HOST-VOLUME < flag-HOST-VOLUME
+* flag-HOST-VOLUME < identify-HOST-VOLUME
+* pre-access-hook < check-stores
+* check-stores < identify-HOST-VOLUME-DEVICE
+* identify-HOST-VOLUME < identify-HOST-VOLUME-DEVICE
+* identify-HOST-VOLUME-DEVICE < pre-backup-hook-HOST-VOLUME-DEVICE
+* pre-backup-hook-HOST-VOLUME-DEVICE < backup-HOST-VOLUME-DEVICE
+* backup-HOST-VOLUME-DEVICE < post-backup-hook-HOST-VOLUME-DEVICE
+* post-backup-hook-HOST-VOLUME-DEVICE < record-backup-HOST-VOLUME-DEVICE
+* record-backup-HOST-VOLUME-DEVICE < find-prunable-HOST-VOLUME
+* backup-HOST-VOLUME-DEVICE < post-access-hook
+* check-stores < remove-prunable-HOST-VOLUME-DEVICE
+* remove-prunable-HOST-VOLUME-DEVICE < log-prunable
+* log-prunable < expire-prune-logs
+* remove-prunable < post-access-hook
+
+If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible parameter values.
+
+If the identify-* actions cause later actions to spring into existence then makes the successors of those actions tricky to evaluate.  A way around this may be to have them "always" exist, implicitly, with the identify-* actions causing them to complete immediately; or alternatively for the output of the identify-* actions being a parameter controlling whether the successor actions do anything or complete immediately.
 
 # Possibly-Relevant Issues
 
