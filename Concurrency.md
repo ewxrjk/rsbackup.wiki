@@ -43,7 +43,7 @@ Work to do:
 # Action relationships
 
 * A < B means A must complete before B can start
-* Sometimes A failing means B can't run.  This hasn't been analyzed yet.
+* Normally A failing means B can't run; the exceptions are mentioned explicitly in the list below.
 
 Actions not listed above:
 * identify/HOST/VOLUME: figure out whether to backup this volume
@@ -52,7 +52,7 @@ Actions not listed above:
 
 Relationships between actions:
 
-* live/HOST < mounted/HOST/VOLUME
+* live/HOST < mounted/HOST/VOLUME;
 * mounted/HOST/VOLUME < flag/HOST/VOLUME
 * flag/HOST/VOLUME < identify/HOST/VOLUME
 * pre-access-hook < check-stores
@@ -60,15 +60,15 @@ Relationships between actions:
 * identify/HOST/VOLUME < identify/HOST/VOLUME/DEVICE
 * identify/HOST/VOLUME/DEVICE < pre-backup-hook/HOST/VOLUME/DEVICE
 * pre-backup-hook/HOST/VOLUME/DEVICE < backup/HOST/VOLUME/DEVICE
-* backup/HOST/VOLUME/DEVICE < post-backup-hook/HOST/VOLUME/DEVICE
-* post-backup-hook/HOST/VOLUME/DEVICE < record-backup/HOST/VOLUME/DEVICE
+* backup/HOST/VOLUME/DEVICE < post-backup-hook/HOST/VOLUME/DEVICE (even if backup/ fails)
+* post-backup-hook/HOST/VOLUME/DEVICE < record-backup/HOST/VOLUME/DEVICE (even if post-backup-hook/ fails)
 * record-backup/HOST/VOLUME/DEVICE < find-prunable/HOST/VOLUME/DEVICE
-* backup/HOST/VOLUME/DEVICE < post-access-hook
+* backup/HOST/VOLUME/DEVICE < post-access-hook (even if backup/ fails)
 * check-stores < remove-prunable/HOST/VOLUME/DEVICE
 * find-prunable/HOST/VOLUME/DEVICE < remove-prunable/HOST/VOLUME/DEVICE/DATE
-* remove-prunable/HOST/VOLUME/DEVICE/DATE < log-prunable
-* log-prunable < expire-prune-logs
-* remove-prunable/HOST/VOLUME/DEVICE/DATE < post-access-hook
+* remove-prunable/HOST/VOLUME/DEVICE/DATE < log-prunable (even if remove-prunable/ fails)
+* log-prunable < expire-prune-logs (even if log-prunable fails)
+* remove-prunable/HOST/VOLUME/DEVICE/DATE < post-access-hook (even if remove-prunable/ fails)
 
 If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible values of the missing parameter(s).
 
