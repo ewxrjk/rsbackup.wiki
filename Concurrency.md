@@ -6,23 +6,23 @@ The current order of things happening is found in https://github.com/ewxrjk/rsba
 
 Backups first:
 
-1. live-HOST: Once per host, do a liveness check for the host.
-2. mounted-HOST-VOLUME: Once per volume, test whether the volume is mounted.
-3. flag-HOST-VOLUME: Once per volume, test whether the volume's flag file is present.
+1. live/HOST: Once per host, do a liveness check for the host.
+2. mounted/HOST/VOLUME: Once per volume, test whether the volume is mounted.
+3. flag/HOST/VOLUME: Once per volume, test whether the volume's flag file is present.
 3. Identify devices.  This involves two steps...
 4. pre-access-hook: Once globally, run `pre-access-hook`.
 5. check-stores: Once globally, check all store paths for valid devices.
-6. pre-backup-hook-HOST-VOLUME-DEVICE: Once per (volume, device), run `pre-backup-hook`.
-7. backup-HOST-VOLUME-DEVICE: Once per (volume, device), make a backup.
-8. underway-HOST-VOLUME-DEVICE: Once per (volume, device), store an 'underway' backup result.
-9. post-backup-hook-HOST-VOLUME-DEVICE: Once per (volume, device), run `post-backup-hook`.
-10. record-backup-HOST-VOLUME-DEVICE: Once per (volume, device), store the backup result.
+6. pre-backup-hook/HOST/VOLUME/DEVICE: Once per (volume, device), run `pre-backup-hook`.
+7. backup/HOST/VOLUME/DEVICE: Once per (volume, device), make a backup.
+8. underway/HOST/VOLUME/DEVICE: Once per (volume, device), store an 'underway' backup result.
+9. post-backup-hook/HOST/VOLUME/DEVICE: Once per (volume, device), run `post-backup-hook`.
+10. record-backup/HOST/VOLUME/DEVICE: Once per (volume, device), store the backup result.
 
 Pruning:
 
 11. find-prunable: Identify prunable backups and update database.
 12. Identify devices.  See 3-5 above.
-13. remove-prunable-HOST-VOLUME-DEVICE: Remove prunable backups.
+13. remove-prunable/HOST/VOLUME/DEVICE: Remove prunable backups.
 14. log-prunable: Update database
 15. expire-prune-logs: Expire pruning logs
 
@@ -46,29 +46,29 @@ Work to do:
 * Sometimes A failing means B can't run.  This hasn't been analyzed yet.
 
 Actions not listed above:
-* identify-HOST-VOLUME: figure out whether to backup this volume
-* identify-HOST-VOLUME-DEVICE: ...to this device
-* find-prunable-HOST-VOLUME: determine which backups are prunable
+* identify/HOST/VOLUME: figure out whether to backup this volume
+* identify/HOST/VOLUME/DEVICE: ...to this device
+* find-prunable/HOST/VOLUME: determine which backups are prunable
 
 Relationships between actions:
 
-* live-HOST < mounted-HOST-VOLUME
-* mounted-HOST-VOLUME < flag-HOST-VOLUME
-* flag-HOST-VOLUME < identify-HOST-VOLUME
+* live/HOST < mounted/HOST/VOLUME
+* mounted/HOST/VOLUME < flag/HOST/VOLUME
+* flag/HOST/VOLUME < identify/HOST/VOLUME
 * pre-access-hook < check-stores
-* check-stores < identify-HOST-VOLUME-DEVICE
-* identify-HOST-VOLUME < identify-HOST-VOLUME-DEVICE
-* identify-HOST-VOLUME-DEVICE < pre-backup-hook-HOST-VOLUME-DEVICE
-* pre-backup-hook-HOST-VOLUME-DEVICE < backup-HOST-VOLUME-DEVICE
-* backup-HOST-VOLUME-DEVICE < post-backup-hook-HOST-VOLUME-DEVICE
-* post-backup-hook-HOST-VOLUME-DEVICE < record-backup-HOST-VOLUME-DEVICE
-* record-backup-HOST-VOLUME-DEVICE < find-prunable-HOST-VOLUME-DEVICE
-* backup-HOST-VOLUME-DEVICE < post-access-hook
-* check-stores < remove-prunable-HOST-VOLUME-DEVICE
-* find-prunable-HOST-VOLUME-DEVICE < remove-prunable-HOST-VOLUME-DEVICE-DATE
-* remove-prunable-HOST-VOLUME-DEVICE-DATE < log-prunable
+* check-stores < identify/HOST/VOLUME/DEVICE
+* identify/HOST/VOLUME < identify/HOST/VOLUME/DEVICE
+* identify/HOST/VOLUME/DEVICE < pre-backup-hook/HOST/VOLUME/DEVICE
+* pre-backup-hook/HOST/VOLUME/DEVICE < backup/HOST/VOLUME/DEVICE
+* backup/HOST/VOLUME/DEVICE < post-backup-hook/HOST/VOLUME/DEVICE
+* post-backup-hook/HOST/VOLUME/DEVICE < record-backup/HOST/VOLUME/DEVICE
+* record-backup/HOST/VOLUME/DEVICE < find-prunable/HOST/VOLUME/DEVICE
+* backup/HOST/VOLUME/DEVICE < post-access-hook
+* check-stores < remove-prunable/HOST/VOLUME/DEVICE
+* find-prunable/HOST/VOLUME/DEVICE < remove-prunable/HOST/VOLUME/DEVICE/DATE
+* remove-prunable/HOST/VOLUME/DEVICE/DATE < log-prunable
 * log-prunable < expire-prune-logs
-* remove-prunable-HOST-VOLUME-DEVICE-DATE < post-access-hook
+* remove-prunable/HOST/VOLUME/DEVICE/DATE < post-access-hook
 
 If a parameterized relates to a less-parameterized name then the relation is implicitly true for all possible values of the missing parameter(s).
 
