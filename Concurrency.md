@@ -34,9 +34,9 @@ The step 8/10 behaviour is a bit odd.  A backup can succeed but end up recorded 
 
 Work to do:
 * <s>Expand retiry/pruning details</s>
-* Define the ordering requirements between the individual actions.
+* <s>Define the ordering requirements between the individual actions.</s>
 * Define the resources required by individual actions. NB may want to globally quiesce system for certain things e.g. pre-/post-backup-hook-* to reduce risk of LVM races.
-* Expand `ActionList` to support the ordering requirements.
+* <s>Expand `ActionList` to support the ordering requirements.</s>
 * ...
 * Profit!
 
