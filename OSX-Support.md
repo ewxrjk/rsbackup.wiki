@@ -11,7 +11,7 @@ To build with [http://www.finkproject.org/](Fink):
 
 I expect the Pythony version of Boost will also do.
 
-### rsbackup  4.0 (forthcoming) (untested)
+### rsbackup  4.0 (untested)
 
     fink install cairomm1 pangomm1.4.1 glibmm2.4-dev glib2-dev pango1-xft2-ft219-dev
     fink install boost1.58-nopython
