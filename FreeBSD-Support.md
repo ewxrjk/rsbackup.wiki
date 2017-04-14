@@ -1,13 +1,15 @@
-Although I run rsbackup on a Linux server I do try to keep it working on FreeBSD. You will need to install Boost.
+Since 4.0, I no longer try to keep rsbackup working on FreeBSD. However these historical notes might be useful.
 
 ## FreeBSD 10
+
+You will need to install Boost.
 
 ### rsbackup 3.0
 
     pkg install boost-libs
     ./configure CXX=clang++
 
-### rsbackup 4.0 (forthcoming)
+### rsbackup 4.0 (untested)
 
     pkg install boost-libs cairomm pangomm
     ./configure CXX=clang++
