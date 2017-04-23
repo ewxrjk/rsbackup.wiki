@@ -2,6 +2,7 @@ Welcome to the rsbackup wiki!
 
 * [www.greenend.org.uk/rjk/rsbackup/](http://www.greenend.org.uk/rjk/rsbackup/) for links to documentation etc.
 * [[Interpretation of Issue Labels]]
+* [[Visualization]]
 
 ## Platform Support
 
@@ -12,7 +13,6 @@ rsbackup is primarily developed on Linux.  The following pages discuss building 
 
 ## Future Directions
 
-* [[Visualization]]
 * [[Concurrency]]
 
 ## PGP
