@@ -11,6 +11,8 @@ rsbackup is primarily developed on Linux.  The following pages discuss building 
 * [[OSX Support]]
 * [[FreeBSD Support]]
 
+I half-heartedly try to keep the build system independent of Bash but sometimes [the poor behaviour of other shells](https://github.com/ewxrjk/rsbackup/commit/a1513add2f0397057cc71de9e7a94b81a7b655d4) means Bash dependencies persist for a while.
+
 ## Future Directions
 
 * [[Concurrency]]
