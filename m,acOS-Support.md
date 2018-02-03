@@ -1,4 +1,8 @@
-Although I run rsbackup on a Linux server I do occasionally try to keep it working on OSX.  You will need a copy of Boost from somewhere.
+Although I run rsbackup on a Linux server I do occasionally try to keep it working on macOS.  You will need a copy of Boost from somewhere.
+
+## rsbackup with Homebrew
+
+See [https://github.com/ewxrjk/rsbackup/blob/master/.travis.yml](.travis.yml) for how I have organised macOS builds.
 
 ## rsbackup with Fink
 
