@@ -1,4 +1,4 @@
-*NOTE*: this design is (probably) not going to be implemented in this form.
+**NOTE**: this design is (probably) not going to be implemented in this form.
 I just don't have the time and effort available to re-do the relevant bits in reactive form.
 I will probably adopt a thread-based design instead.
 
