@@ -1,6 +1,6 @@
 **NOTE**: this design is not going to be implemented in this form.
 I just don't have the time and effort available to re-do the relevant bits in reactive form.
-A thread-based design was adopted instead in 1561eb96bb4322bc30dbb1fe07b962a4bbbea8a8.
+A thread-based design was adopted instead in https://github.com/ewxrjk/rsbackup/commit/1561eb96bb4322bc30dbb1fe07b962a4bbbea8a8.
 
 # Improving Concurrency
 
