@@ -1,4 +1,4 @@
-This is about issue #49.
+This is about [issue #49](https://github.com/ewxrjk/rsbackup/issues/49).
 
 Things that need to be changed:
 * The directory name for the backup. Currently it is YYYY-MM-DD in local time. Extend it to YYYY-MM-DD-HH:MM:SS. rsbackup already tracks backup times separately from directory names so there should be no issue with existing backups.
