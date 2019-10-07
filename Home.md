@@ -15,8 +15,13 @@ I half-heartedly try to keep the build system independent of Bash but sometimes 
 
 ## Future Directions
 
-* [[Concurrency]]
-* [[Multiple Backups per Day]]
+### Concurrency
+
+The only remaining concurrency issue is concurrency within a single host, issue #58. Backing up a given volume twice concurrently to a single device seems like it might actually make some sense, essentially sharing read IO between the two backups. However I have no firm plans about this.
+
+### Deprecation Policy
+
+Where practical I keep compatibility for at least 2 years after a release advertising a future compatibility break.
 
 ## PGP
 
