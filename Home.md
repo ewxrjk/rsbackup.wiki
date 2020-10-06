@@ -4,6 +4,12 @@ Welcome to the rsbackup wiki!
 * [[Interpretation of Issue Labels]]
 * [[Visualization]]
 
+## FAQ
+
+### I want to use a non-default SSH port
+
+Add a section for the host in `.ssh/config`. See the **Port** option in [ssh_config(5)](https://linux.die.net/man/5/ssh_config) for details.
+
 ## Platform Support
 
 rsbackup is primarily developed on [Debian Linux](https://www.debian.org).  The following pages discuss building it on other platforms:
