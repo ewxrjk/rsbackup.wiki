@@ -13,3 +13,4 @@ CentOS's default compiler is too old and buggy, so you must use a newer one. I d
     [root@f9b39d615fda rsbackup]# make check
     [...]
 
+See https://github.com/ewxrjk/rsbackup/tree/master/docker for Docker configurations that build (or have in the past built) rsbackup.
