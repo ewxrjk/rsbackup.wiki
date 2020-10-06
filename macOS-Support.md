@@ -6,6 +6,8 @@ See [https://github.com/ewxrjk/rsbackup/blob/master/.travis.yml](.travis.yml) fo
 
 ## rsbackup with Fink
 
+I don't test this any more.
+
 ### rsbackup 3.0
 
 To build with [http://www.finkproject.org/](Fink):
