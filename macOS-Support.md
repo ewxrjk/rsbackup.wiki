@@ -2,7 +2,8 @@ Although I run rsbackup on a Linux server I do occasionally try to keep it worki
 
 ## rsbackup with Homebrew
 
-See [https://github.com/ewxrjk/rsbackup/blob/master/.travis.yml](.travis.yml) for how I have organised macOS builds.
+See [https://github.com/ewxrjk/rsbackup/blob/travis/.travis.yml](.travis.yml) for how I have organised macOS builds.
+At the time of writing they are broken.
 
 ## rsbackup with Fink
 
